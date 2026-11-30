@@ -103,5 +103,43 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="admin.js"></script>
+
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">ADMIN ACCOUNTABILITY</p>
+      <h2>Admin activity log</h2>
+    </div>
+    <button class="secondary" id="refreshActivity" type="button">
+      ↻ Refresh log
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Administrator</th>
+          <th>Action</th>
+          <th>Booking</th>
+          <th>Ticket code</th>
+          <th>Date &amp; time</th>
+        </tr>
+      </thead>
+      <tbody id="activityRows">
+        <tr>
+          <td colspan="5" class="empty">No activity loaded.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">
+    Records of payment confirmations, ticket issuance,
+    cancellations and attendee check-ins.
+  </p>
+</section>
+
+  <footer>Maasai CultureFest · Private administration area</footer>
 </body>
 </html>

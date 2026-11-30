@@ -3,6 +3,7 @@
   const money = (n) => "KES " + Number(n || 0).toLocaleString("en-KE");
   let bookings = [];
   let tickets = [];
+  let activities = [];
   let currentUser = null;
   let qrScanner = null;
 
@@ -40,23 +41,43 @@
     return !!data;
   }
 
-  async function loadDashboard() {
-    message("dashboardMessage", "Loading dashboard…", true);
-    const [bookingResult, ticketResult] = await Promise.all([
+  
+async function loadDashboard() {
+  message("dashboardMessage", "Loading dashboard…", true);
+
+  const [bookingResult, ticketResult, activityResult] =
+    await Promise.all([
       window.db.from("bookings")
-      .select("id, booking_reference, customer_name, customer_phone, customer_email, regular_quantity, vip_quantity, total_amount, status, created_at, payment_reference, ticket_access_token")
-      .order("created_at", { ascending: false }),
-      window.db.from("tickets").select("id, booking_id, ticket_code, ticket_type, price, status, created_at, checked_in_at").order("created_at", { ascending: false }).limit(150)
+        .select("id, booking_reference, customer_name, customer_phone, customer_email, regular_quantity, vip_quantity, total_amount, status, created_at, payment_reference, ticket_access_token")
+        .order("created_at", { ascending: false }),
+
+      window.db.from("tickets")
+        .select("id, booking_id, ticket_code, ticket_type, price, status, created_at, checked_in_at")
+        .order("created_at", { ascending: false })
+        .limit(150),
+
+      window.db.from("admin_activity_log")
+        .select("id, admin_email, action, booking_id, ticket_code, details, created_at")
+        .order("created_at", { ascending: false })
+        .limit(100)
     ]);
-    if (bookingResult.error) throw bookingResult.error;
-    if (ticketResult.error) throw ticketResult.error;
-    bookings = bookingResult.data || [];
-    tickets = ticketResult.data || [];
-    renderStats();
-    renderBookings();
-    renderTickets();
-    message("dashboardMessage", "Dashboard updated.", true);
-  }
+
+  if (bookingResult.error) throw bookingResult.error;
+  if (ticketResult.error) throw ticketResult.error;
+  if (activityResult.error) throw activityResult.error;
+
+  bookings = bookingResult.data || [];
+  tickets = ticketResult.data || [];
+  activities = activityResult.data || [];
+
+  renderStats();
+  renderBookings();
+  renderTickets();
+  renderActivity();
+
+  message("dashboardMessage", "Dashboard updated.", true);
+}
+
 
   function renderStats() {
     const confirmed = bookings.filter((b) => b.status === "confirmed");
@@ -165,6 +186,54 @@ if (b.status === "confirmed") {
       if (target && window.QRCode) new QRCode(target, { text: t.ticket_code, width: 58, height: 58, correctLevel: QRCode.CorrectLevel.M });
     });
   }
+
+
+function renderActivity() {
+  const rows = $("activityRows");
+
+  if (!activities.length) {
+    rows.innerHTML =
+      '<tr><td colspan="5" class="empty">No admin activity recorded yet.</td></tr>';
+    return;
+  }
+
+  const actionNames = {
+    payment_confirmed: "Payment confirmed",
+    ticket_issued: "Ticket issued",
+    ticket_checked_in: "Attendee checked in",
+    booking_cancelled: "Booking cancelled"
+  };
+
+  rows.innerHTML = activities.map((activity) => {
+    const booking = bookings.find(
+      (b) => b.id === activity.booking_id
+    );
+
+    const reference = booking
+      ? booking.booking_reference
+      : (activity.details?.booking_reference || "—");
+
+    const admin = activity.admin_email || "Unknown admin";
+
+    const action =
+      actionNames[activity.action] || activity.action;
+
+    const date = activity.created_at
+      ? new Date(activity.created_at).toLocaleString()
+      : "—";
+
+    return `
+      <tr>
+        <td><strong>${escapeHtml(admin)}</strong></td>
+        <td>${escapeHtml(action)}</td>
+        <td>${escapeHtml(reference)}</td>
+        <td>${escapeHtml(activity.ticket_code || "—")}</td>
+        <td>${escapeHtml(date)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
 
   async function handleBookingAction(action, bookingId) {
     const booking = bookings.find((b) => b.id === bookingId);
@@ -325,6 +394,10 @@ if (b.status === "confirmed") {
     $("checkinResult").textContent = e.message;
     $("checkinResult").style.color = "#8e382b";
   }));
+  $("refreshActivity").addEventListener("click", () =>
+  loadDashboard().catch((e) =>
+    message("dashboardMessage", e.message)
+  ));
 
   start().catch((error) => {
     showLogin();
