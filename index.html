@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KU Maasai Cultural &amp; Culinary Festival – Tickets</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="beads"></div>
+<div class="wrap">
+  <div class="uni">Kenyatta University</div>
+  <h1>Maasai Cultural &amp; Culinary Festival</h1>
+  <p class="sub">Celebrating Kenya’s cultural heritage through food, hospitality and tourism. MC: <b>MC Tosh</b></p>
+  <div class="chips">
+    <div class="chip">📅 15 Dec 2026 · <span id="days"></span></div>
+    <div class="chip">🕘 9:00 AM – 6:00 PM</div>
+    <div class="chip">📍 KU Hospitality Building</div>
+  </div>
+  <div class="chip" style="margin-bottom:16px;display:block">👘 Dress code: Maasai shuka, beaded accessories or anything with Maasai vibes</div>
+
+  <div class="card">
+    <h2>1 · Pick your ticket</h2>
+    <div class="types">
+      <button class="type sel" id="t-regular" type="button"><b>REGULAR</b><span>KES 350</span></button>
+      <button class="type" id="t-vip" type="button"><b>VIP ⭐</b><span>KES 500</span></button>
+    </div>
+    <label>Quantity (max 10)</label>
+    <div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="More">+</button></div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Your details</h2>
+    <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="e.g. Wanjiru Kamau">
+    <label for="phone">Phone (M-Pesa)</label><input id="phone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX">
+    <label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email" placeholder="you@students.ku.ac.ke">
+    <div class="total"><span>Total</span><strong id="total">KES 350</strong></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="book" type="button">Book tickets 🎟️</button>
+  </div>
+
+  <div class="card">
+    <h2>My tickets</h2>
+    <div id="tickets"></div>
+  </div>
+
+  <div class="card">
+    <h2>Gate check</h2>
+    <div class="vrow"><input id="vcode" placeholder="KUF-R-XXXXXX" aria-label="Ticket code"><button class="btn" id="verify" type="button">Verify</button></div>
+    <div id="vres" class="err" style="color:var(--ink)"></div>
+  </div>
+  <p class="note">#KUCulturalFestival · #KUCulinaryFest · #KUHospitality · #KenyanHeritage<br>Tickets are saved in this browser only. Payment is not connected yet.</p>
+</div>
+<div class="beads"></div>
+<script src="app.js"></script>
+s
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
