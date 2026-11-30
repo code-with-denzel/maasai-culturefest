@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tickets | Maasai CultureFest</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      background: #f5f2eb;
+      color: #24211c;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header h1 {
+      color: #80502b;
+      margin-bottom: 8px;
+    }
+
+    header p { color: #777; }
+
+    #message {
+      text-align: center;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ticket {
+      background: white;
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px #0000000d;
+      border-left: 6px solid #a66a35;
+      page-break-inside: avoid;
+    }
+
+    .ticket.vip { border-left-color: #b38a32; }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ticket h2 {
+      margin: 0;
+      color: #80502b;
+    }
+
+    .ticket-type {
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: #80502b;
+    }
+
+    .ticket-details {
+      margin-top: 20px;
+      line-height: 1.9;
+    }
+
+    .ticket-code {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    .qr {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .qr img {
+      max-width: 150px;
+    }
+
+    .status {
+      display: inline-block;
+      background: #e4f5e9;
+      color: #24744a;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .actions {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    button {
+      background: #80502b;
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover { background: #633b20; }
+
+    footer {
+      text-align: center;
+      color: #888;
+      margin-top: 40px;
+      font-size: 13px;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      header, .actions, footer { display: none !important; }
+      .ticket {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-left: 6px solid #a66a35;
+        margin: 15px 0;
+      }
+      .ticket.vip { border-left-color: #b38a32; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>KU Maasai CultureFest</h1>
+      <p>Your official festival tickets</p>
+    </header>
+
+    <div id="message">Loading your tickets...</div>
+
+    <div id="bookingInfo"></div>
+    <div id="tickets"></div>
+
+    <div class="actions" id="actions" hidden>
+      <button onclick="window.print()">Download / Print Tickets</button>
+    </div>
+
+    <footer>
+      Celebrating Heritage. Embracing Culture.
+      <br>
+      Keep your ticket code safe.
+    </footer>
+
+  </div>
+
+  <script>
+    async function loadTickets() {
+      const message = document.getElementById("message");
+      const ticketArea = document.getElementById("tickets");
+      const bookingInfo = document.getElementById("bookingInfo");
+
+      try {
+        if (!window.db) {
+          throw new Error("Unable to connect to the ticket system.");
+        }
+
+        const token = new URLSearchParams(window.location.search)
+          .get("token");
+
+        if (!token) {
+          throw new Error("Invalid ticket link. Please contact the organiser.");
+        }
+
+        const { data, error } = await window.db.rpc(
+          "get_customer_tickets",
+          { p_access_token: token }
+        );
+
+        if (error) throw error;
+
+        if (!data) {
+          throw new Error("Booking not found or payment not confirmed.");
+        }
+
+        if (!data.tickets || data.tickets.length === 0) {
+          throw new Error("No tickets have been issued for this booking.");
+        }
+
+        message.textContent = "Your tickets are ready!";
+
+        const info = document.createElement("div");
+        info.className = "ticket";
+        info.innerHTML = `
+          <h2>Booking Details</h2>
+          <p><strong>Customer:</strong> ${escapeHTML(data.customer_name)}</p>
+          <p><strong>Booking Reference:</strong> ${escapeHTML(data.booking_reference)}</p>
+          <p><strong>Total:</strong> KES ${Number(data.total_amount).toLocaleString("en-KE")}</p>
+        `;
+        bookingInfo.appendChild(info);
+
+        data.tickets.forEach((ticket, index) => {
+          const card = document.createElement("div");
+          card.className = "ticket " +
+            (ticket.ticket_type === "vip" ? "vip" : "");
+
+          card.innerHTML = `
+            <div class="ticket-top">
+              <h2>Festival Admission</h2>
+              <span class="ticket-type">
+                ${escapeHTML(ticket.ticket_type)} Ticket
+              </span>
+            </div>
+
+            <div class="ticket-details">
+              <strong>Ticket holder:</strong>
+              ${escapeHTML(data.customer_name)}<br>
+
+              <strong>Price:</strong>
+              KES ${Number(ticket.price).toLocaleString("en-KE")}<br>
+
+              <strong>Status:</strong>
+              <span class="status">${escapeHTML(ticket.status)}</span>
+
+              <div class="ticket-code">
+                ${escapeHTML(ticket.ticket_code)}
+              </div>
+
+              <div class="qr" id="qr-${index}"></div>
+            </div>
+          `;
+
+          ticketArea.appendChild(card);
+
+          new QRCode(document.getElementById("qr-" + index), {
+            text: ticket.ticket_code,
+            width: 150,
+            height: 150,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        });
+
+        document.getElementById("actions").hidden = false;
+
+      } catch (error) {
+        message.textContent = error.message ||
+          "Something went wrong loading your tickets.";
+        message.style.color = "#a33";
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[c]);
+    }
+
+    loadTickets();
+  </script>
+</body>
+</html>

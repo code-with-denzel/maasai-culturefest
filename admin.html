@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin | Maasai CultureFest</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="loginView" class="login-card">
+      <div class="brand-mark">KU</div>
+      <p class="eyebrow">MAASAI CULTUREFEST</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Authorised festival administrators only.</p>
+      <form id="loginForm">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="admin@example.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="primary full" type="submit" id="loginButton">Sign in</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+      <a class="back-link" href="index.html">← Back to festival website</a>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">KU MAASAI CULTURAL &amp; CULINARY FESTIVAL</p>
+          <h1>Admin dashboard</h1>
+          <p class="muted" id="adminIdentity"></p>
+        </div>
+        <div class="top-actions">
+          <button class="secondary" id="refreshButton" type="button">↻ Refresh</button>
+          <button class="secondary" id="logoutButton" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div id="dashboardMessage" class="message" role="status"></div>
+
+      <section class="stats-grid" aria-label="Booking statistics">
+        <article class="stat-card"><span>Total bookings</span><strong id="statBookings">—</strong></article>
+        <article class="stat-card"><span>Pending payment</span><strong id="statPending">—</strong></article>
+        <article class="stat-card"><span>Confirmed</span><strong id="statConfirmed">—</strong></article>
+        <article class="stat-card"><span>Confirmed revenue</span><strong id="statRevenue">—</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CUSTOMER RECORDS</p><h2>Bookings</h2></div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search name, phone or reference" aria-label="Search bookings">
+            <select id="statusFilter" aria-label="Filter booking status">
+              <option value="all">All statuses</option>
+              <option value="pending_payment">Pending payment</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Booking</th><th>Customer</th><th>Tickets</th><th>Total</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="bookingRows"><tr><td colspan="7" class="empty">Sign in to load bookings.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ENTRY CONTROL</p><h2>Ticket check-in</h2></div>
+        </div>
+        <form id="checkinForm" class="checkin-form">
+          <input id="ticketCodeInput" autocomplete="off" placeholder="Enter ticket code e.g. KUF-R-12345678" required>
+          <button class="primary" type="submit">Verify &amp; check in</button>
+        </form>
+        <div class="scanner-actions"><button class="secondary" id="startScanner" type="button">Open QR scanner</button><button class="secondary" id="stopScanner" type="button" disabled>Stop scanner</button></div>
+        <div id="qrReader" class="qr-reader" hidden></div>
+        <p class="muted small">Scan the QR code with a camera or enter the ticket code manually. This marks a valid ticket as used; a second attempt will be rejected.</p>
+        <div id="checkinResult" class="checkin-result" role="status"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ISSUED PASSES</p><h2>Recent tickets</h2></div>
+          <span class="muted small">Tickets are created only after payment confirmation.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ticket code</th><th>Booking reference</th><th>Type</th><th>Status</th><th>Issued</th><th>QR</th></tr></thead>
+            <tbody id="ticketRows"><tr><td colspan="6" class="empty">No tickets loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>Maasai CultureFest · Private administration area</footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
