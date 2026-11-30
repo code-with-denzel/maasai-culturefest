@@ -111,8 +111,8 @@ if (b.status === "pending_payment") {
 
 if (b.status === "confirmed") {
   const ticketUrl = b.ticket_access_token
-    ? `https://kucultural.netlify.app/my-ticket.html?token=${encodeURIComponent(b.ticket_access_token)}`
-    : "";
+  ? `https://maasaiculturefest.netlify.app/my-ticket.html?token=${encodeURIComponent(b.ticket_access_token)}`
+  : "";
 
   const phone = getWhatsAppNumber(b.customer_phone);
 
