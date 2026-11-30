@@ -1,6 +1,6 @@
 (function () {
   var PRICES = { regular: 350, vip: 500 };
-  var WHATSAPP_NUMBER = "254746580996"; // Ticket handler: 0746580996
+  var WHATSAPP_NUMBER = "254703807162"; // Ticket handler: 254703807162
   var type = "regular";
   var qty = 1;
 
