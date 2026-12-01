@@ -176,46 +176,39 @@
   sync();
 
   /* LIVE FESTIVAL COUNTDOWN */
-  var eventDate = new Date(
-    "2026-12-15T09:00:00+03:00"
-  ).getTime();
+var eventDate = new Date("2026-12-15T09:00:00+03:00").getTime();
 
-  var countdown = $("countdown");
+function updateCountdown() {
   var cdDays = $("cd-days");
   var cdHours = $("cd-hours");
   var cdMinutes = $("cd-minutes");
   var cdSeconds = $("cd-seconds");
   var cdStatus = $("countdown-status");
 
-  function updateCountdown() {
-    if (!countdown || !cdDays || !cdHours ||
-        !cdMinutes || !cdSeconds || !cdStatus) {
-      console.error("Countdown HTML elements are missing.");
-      return;
-    }
-
-    var distance = eventDate - Date.now();
-
-    if (distance <= 0) {
-      countdown.innerHTML =
-        '<div class="countdown-event-message">THE FESTIVAL IS HERE!</div>';
-
-      cdStatus.texgtContent = "WELCOME TO THE CELEBRATION";
-      return;
-    }
-
-    var d = Math.floor(distance / 86400000);
-    var h = Math.floor((distance / 3600000) % 24);
-    var m = Math.floor((distance / 60000) % 60);
-    var s = Math.floor((distance / 1000) % 60);
-
-    cdDays.textContent = String(d).padStart(2, "0");
-    cdHours.textContent = String(h).padStart(2, "0");
-    cdMinutes.textContent = String(m).padStart(2, "0");
-    cdSeconds.textContent = String(s).padStart(2, "0");
+  if (!cdDays || !cdHours || !cdMinutes || !cdSeconds) {
+    console.error("Countdown HTML elements are missing.");
+    return;
   }
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  var distance = eventDate - Date.now();
 
-})();
+  if (distance <= 0) {
+    cdDays.textContent = "00";
+    cdHours.textContent = "00";
+    cdMinutes.textContent = "00";
+    cdSeconds.textContent = "00";
+
+    if (cdStatus) {
+      cdStatus.textContent = "THE FESTIVAL IS HERE!";
+    }
+    return;
+  }
+
+  cdDays.textContent = String(Math.floor(distance / 86400000)).padStart(2, "0");
+  cdHours.textContent = String(Math.floor(distance / 3600000) % 24).padStart(2, "0");
+  cdMinutes.textContent = String(Math.floor(distance / 60000) % 60).padStart(2, "0");
+  cdSeconds.textContent = String(Math.floor(distance / 1000) % 60).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000)
