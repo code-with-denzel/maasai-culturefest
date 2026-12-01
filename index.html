@@ -1,51 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150d07">
 <title>KU Maasai Cultural &amp; Culinary Festival – Tickets</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="beads"></div>
-<div class="wrap">
-  <div class="uni">Kenyatta University</div>
-  <h1>Maasai Cultural &amp; Culinary Festival</h1>
-  <p class="sub">Celebrating Kenya’s cultural heritage through food, hospitality and tourism. MC: <b>MC Tosh</b></p>
-  <div class="chips">
-    <div class="chip">📅 15 Dec 2026 · <span id="days"></span></div>
-    <div class="chip">🕘 9:00 AM – 6:00 PM</div>
-    <div class="chip">📍 KU Hospitality Building</div>
-  </div>
-  <div class="chip" style="margin-bottom:16px;display:block">👘 Dress code: Maasai shuka, beaded accessories or anything with Maasai vibes</div>
 
-  <div class="card">
-    <h2>1 · Pick your ticket</h2>
-    <div class="types">
-      <button class="type sel" id="t-regular" type="button"><b>REGULAR</b><span>KES 350</span></button>
-      <button class="type" id="t-vip" type="button"><b>VIP ⭐</b><span>KES 500</span></button>
+<div class="beads"></div>
+
+<main class="wrap">
+
+  <header class="festival-hero">
+    <div class="hero-art">
+      <img class="hero-photo" src="assets/maasai-hero.jpg" alt="Maasai cultural attire">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-label">KENYATTA UNIVERSITY PRESENTS</span>
+        <h1>Maasai Cultural <span>&amp;</span> Culinary Festival</h1>
+        <p class="sub">Celebrating Kenya’s cultural heritage through food, hospitality and tourism. MC: <b>MC Tosh</b></p>
+      </div>
     </div>
-    <label>Quantity (max 10)</label>
-    <div class="qty"><button type="button" id="minus" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="More">+</button></div>
+
+    <div class="chips">
+      <div class="chip">📅 Tuesday, 15 December 2026</div>
+      <div class="chip">🕘 9:00 AM – 6:00 PM</div>
+      <div class="chip">📍 KU Hospitality Building</div>
+    </div>
+
+    <div class="dress-code">
+      👘 Dress code: Maasai shuka, beaded accessories or anything with Maasai vibes
+    </div>
+  </header>
+
+  <section class="festival-countdown">
+    <div class="countdown-heading">
+      <span class="countdown-tag">THE CELEBRATION IS APPROACHING</span>
+      <h2>Something unforgettable is coming.</h2>
+      <p>Counting down to the KU Maasai Cultural &amp; Culinary Festival</p>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="countdown-unit"><strong id="cd-days">00</strong><span>DAYS</span></div>
+      <div class="countdown-unit"><strong id="cd-hours">00</strong><span>HOURS</span></div>
+      <div class="countdown-unit"><strong id="cd-minutes">00</strong><span>MINUTES</span></div>
+      <div class="countdown-unit"><strong id="cd-seconds">00</strong><span>SECONDS</span></div>
+    </div>
+
+    <div class="countdown-footer">
+      <span class="live-dot"></span>
+      <span id="countdown-status">THE WAIT IS ALMOST OVER</span>
+    </div>
+  </section>
+
+  <section class="culture-section">
+    <div class="section-heading">
+      <span class="section-kicker">CULTURE • HERITAGE • EXPERIENCE</span>
+      <h2>A celebration of our roots.</h2>
+      <p>Discover the colours, flavours and traditions that make Kenya special.</p>
+    </div>
+
+    <div class="culture-grid">
+      <article class="culture-card">
+        <img src="assets/maasai-portrait.jpg" alt="Maasai traditional attire" loading="lazy">
+        <div class="culture-card-content">
+          <span class="culture-number">01 / CULTURE</span>
+          <h3>Tradition &amp; Identity</h3>
+          <p>Discover the beauty of traditional attire, customs and cultural expression.</p>
+        </div>
+      </article>
+
+      <article class="culture-card">
+        <img src="assets/beadwork.jpg" alt="Colourful Maasai beadwork" loading="lazy">
+        <div class="culture-card-content">
+          <span class="culture-number">02 / CRAFT</span>
+          <h3>The Art of Beadwork</h3>
+          <p>Explore colourful beadwork, patterns and the beauty of traditional craftsmanship.</p>
+        </div>
+      </article>
+
+      <article class="culture-card">
+        <img src="assets/maasai-dance.jpg" alt="Maasai cultural dance" loading="lazy">
+        <div class="culture-card-content">
+          <span class="culture-number">03 / PERFORMANCE</span>
+          <h3>Music &amp; Dance</h3>
+          <p>Experience the energy of traditional music, dance and celebration.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="culinary-section">
+    <div class="section-heading">
+      <span class="section-kicker">A TASTE OF KENYA</span>
+      <h2>Flavours that bring us together.</h2>
+      <p>Celebrating food, hospitality and the richness of Kenyan cuisine.</p>
+    </div>
+
+    <div class="food-grid">
+      <article class="food-card">
+        <img src="assets/nyama-choma.jpg" alt="Kenyan nyama choma" loading="lazy">
+        <div class="food-caption">
+          <span>01</span>
+          <h3>Nyama Choma</h3>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <img src="assets/ugali.jpg" alt="Traditional Kenyan food" loading="lazy">
+        <div class="food-caption">
+          <span>02</span>
+          <h3>Traditional Kenyan Cuisine</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="culture-strip">
+    <span>HERITAGE</span><i></i>
+    <span>IDENTITY</span><i></i>
+    <span>FLAVOUR</span><i></i>
+    <span>TOGETHERNESS</span>
   </div>
 
-  <div class="card">
-    <h2>2 · Your details</h2>
-    <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="e.g. Wanjiru Kamau">
-    <label for="phone">Phone (M-Pesa)</label><input id="phone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX">
-    <label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email" placeholder="you@students.ku.ac.ke">
-    <div class="total"><span>Total</span><strong id="total">KES 350</strong></div>
-    <div class="err" id="err"></div>
-    <button class="btn" id="book" type="button">Book tickets 🎟️</button>
-  </div>
+  <section class="booking-section">
+    <div class="section-heading booking-heading">
+      <span class="section-kicker">BE PART OF THE EXPERIENCE</span>
+      <h2>Secure your festival ticket.</h2>
+      <p>Choose your ticket and complete your booking below.</p>
+    </div>
 
-  <div class="card">
-    <h2>My booking</h2>
-    <p id="booking-note">After submitting your booking, continue to WhatsApp to arrange payment. Your ticket will be issued once payment has been confirmed by the ticket handler.</p>
-  </div>
-  <p class="note">#KUCulturalFestival · #KUCulinaryFest · #KUHospitality · #KenyanHeritage<br>Bookings are subject to payment confirmation. Keep your booking reference safe.</p>
-</div>
+    <div class="card">
+      <h2>1 · Pick your ticket</h2>
+      <div class="types">
+        <button class="type sel" id="t-regular" type="button"><b>REGULAR</b><span>KES 350</span></button>
+        <button class="type" id="t-vip" type="button"><b>VIP ⭐</b><span>KES 500</span></button>
+      </div>
+      <label>Quantity (max 10)</label>
+      <div class="qty">
+        <button type="button" id="minus" aria-label="Fewer">−</button>
+        <output id="qty">1</output>
+        <button type="button" id="plus" aria-label="More">+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Your details</h2>
+      <label for="name">Full name</label>
+      <input id="name" autocomplete="name" placeholder="e.g. Wanjiru Kamau">
+      <label for="phone">Phone (M-Pesa)</label>
+      <input id="phone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX">
+      <label for="email">Email (optional)</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@students.ku.ac.ke">
+      <div class="total"><span>Total</span><strong id="total">KES 350</strong></div>
+      <div class="err" id="err"></div>
+      <button class="btn" id="book" type="button">Book tickets 🎟️</button>
+    </div>
+
+    <div class="card">
+      <h2>My booking</h2>
+      <p id="booking-note">After submitting your booking, continue to WhatsApp to arrange payment. Your ticket will be issued once payment has been confirmed by the ticket handler.</p>
+    </div>
+  </section>
+
+  <footer class="festival-footer">
+    <div class="footer-art">✦ &nbsp; ✧ &nbsp; ✦ &nbsp; ✧ &nbsp; ✦</div>
+    <p class="footer-hashtags">#KUCulturalFestival · #KUCulinaryFest · #KUHospitality · #KenyanHeritage</p>
+    <p class="note">Bookings are subject to payment confirmation. Keep your booking reference safe.</p>
+    <p class="footer-signoff">CELEBRATING CULTURE. SHARING FLAVOUR. BUILDING CONNECTIONS.</p>
+  </footer>
+
+</main>
+
 <div class="beads"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="app.js"></script>
